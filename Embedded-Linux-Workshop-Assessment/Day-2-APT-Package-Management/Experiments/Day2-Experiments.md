@@ -27,9 +27,9 @@ dpkg -s tree | grep '^Status'
 
 **Verification procedure:** Re-run `dpkg -s tree | grep '^Status'` after any install.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -60,9 +60,9 @@ apt show tree
 
 **Verification procedure:** Check each required field is present in the output.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -91,9 +91,9 @@ apt policy tree
 
 **Verification procedure:** Compare the Installed and Candidate lines.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -124,9 +124,9 @@ dpkg -L tree | grep -E '/bin/|/doc|/man'
 
 **Verification procedure:** Check each filtered path exists with `ls`.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -157,9 +157,9 @@ ls -l /usr/bin/tree
 
 **Verification procedure:** `ls -l /usr/bin/tree` should show the file.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -202,9 +202,9 @@ ls /usr/bin/tree
 
 **Verification procedure:** Run the last three commands after removal.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 

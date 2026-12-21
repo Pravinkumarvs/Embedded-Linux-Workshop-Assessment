@@ -65,9 +65,9 @@ sudo ./create_dept_users.sh
 
 **Verification procedure:** Run `getent passwd | grep -cE '^(dev|test|ops|sup|hr|fin|sales|mkt|des|ana)[0-9]{2}:'`; the count should be 100.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -101,9 +101,9 @@ ls -l /root/onboarding_credentials.txt
 
 **Verification procedure:** `sudo stat -c '%a %U %G %n' /root/onboarding_credentials.txt` should show 600 root root.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -138,9 +138,9 @@ sudo passwd -S dev01
 
 **Verification procedure:** Check the Last password change and Maximum lines for two accounts.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -178,9 +178,9 @@ for u in ...; do echo "$u $(id -gn $u)"; done | tee ~/day1/user_report.txt
 
 **Verification procedure:** `wc -l ~/day1/user_report.txt` should print 100.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -218,9 +218,9 @@ echo "Exit status: $?"
 
 **Verification procedure:** Compare the values before and after the second run.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 

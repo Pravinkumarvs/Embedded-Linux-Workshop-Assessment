@@ -30,9 +30,9 @@ systemctl --user is-enabled <service-name>.service
 
 **Verification procedure:** Use is-active to confirm each service is running.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -69,9 +69,9 @@ systemctl is-active <service-name>.service
 
 **Verification procedure:** Run is-enabled and is-active for each disabled service.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -100,9 +100,9 @@ sudo ss -tulnp
 
 **Verification procedure:** Count the listening entries and match each to a service.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -145,9 +145,9 @@ systemctl is-enabled cups.service cron.service atd.service
 
 **Verification procedure:** Compare the final is-enabled output with the decisions recorded.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
@@ -188,9 +188,9 @@ ls -l ~/day3
 
 **Verification procedure:** `wc -l ~/day3/*.txt` should list five files.
 
-**Actual output:** [Actual output pending - to be pasted after execution]
+**Actual output:**
 
-**Screenshot:** [Screenshot pending - actual terminal output to be added after execution]
+**Screenshot:**
 
 **Observation:** Pending.
 
