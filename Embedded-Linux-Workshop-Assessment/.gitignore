@@ -1,0 +1,5 @@
+# credential files must never be committed
+onboarding_credentials.txt
+*credentials*
+*.key
+*.pem
