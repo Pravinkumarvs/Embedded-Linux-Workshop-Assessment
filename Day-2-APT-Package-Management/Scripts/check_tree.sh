@@ -1,34 +1,30 @@
 #!/bin/bash
-# check_tree.sh - checks the tree package and asks before installing it
-PKG=tree
+# Checks whether the tree package is installed.
+# If it is missing, the script asks before installing it.
 
-if dpkg -s "$PKG" 2>/dev/null | grep -q '^Status: install ok installed'; then
-    echo "$PKG is already installed."
+if dpkg -s tree 2>/dev/null | grep -q "Status: install ok installed"; then
+    echo "tree is already installed."
     exit 0
 fi
 
-echo "$PKG is not installed."
-read -r -p "Install $PKG now? [y/n]: " ans
+echo "tree is not installed."
+read -p "Do you want to install it now? (y/n): " answer
 
-case "$ans" in
-    [Yy]|[Yy][Ee][Ss])
-        if ! sudo apt install -y "$PKG"; then
-            echo "Installation failed."
-            exit 1
-        fi
-        if dpkg -s "$PKG" 2>/dev/null | grep -q '^Status: install ok installed'; then
-            echo "Installation verified."
+case "$answer" in
+    y|Y|yes|YES)
+        sudo apt install -y tree
+        if dpkg -s tree 2>/dev/null | grep -q "Status: install ok installed"; then
+            echo "tree was installed successfully."
         else
-            echo "Verification failed."
+            echo "installation failed."
             exit 1
         fi
         ;;
-    [Nn]|[Nn][Oo])
-        echo "Installation cancelled."
-        exit 0
+    n|N|no|NO)
+        echo "installation cancelled."
         ;;
     *)
-        echo "Invalid input. Nothing was installed."
+        echo "invalid answer. nothing was installed."
         exit 2
         ;;
 esac

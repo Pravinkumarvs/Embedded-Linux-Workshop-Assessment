@@ -1,57 +1,67 @@
 #!/bin/bash
-# create_dept_users.sh - department groups and user accounts (run with sudo)
+# Creates the ten department groups and the 100 workshop users.
+# Run with sudo on the VM or test system only.
+# Passwords are generated with openssl and saved in a root-only file.
 
-if [[ $EUID -ne 0 ]]; then
-    echo "Error: run as root (use sudo)." >&2
+if [ "$(id -u)" -ne 0 ]; then
+    echo "Please run this script with sudo."
     exit 1
 fi
 
 CRED_FILE=/root/onboarding_credentials.txt
-DEPTS=(developers testers devops support hr finance sales marketing designers analysts)
-PREFIXES=(dev test ops sup hr fin sales mkt des ana)
-created=0; skipped=0; failed=0
+GROUPS="developers testers devops support hr finance sales marketing designers analysts"
+PREFIXES="dev test ops sup hr fin sales mkt des ana"
 
-umask 077
 touch "$CRED_FILE"
 chmod 600 "$CRED_FILE"
 
-for i in "${!DEPTS[@]}"; do
-    grp="${DEPTS[$i]}"
-    pre="${PREFIXES[$i]}"
+created=0
+skipped=0
+failed=0
+index=0
+
+for grp in $GROUPS; do
+    index=$((index + 1))
+    pre=$(echo $PREFIXES | cut -d' ' -f$index)
 
     if getent group "$grp" > /dev/null; then
-        echo "[SKIP] group exists: $grp"
+        echo "group $grp already exists"
     elif groupadd "$grp"; then
-        echo "[OK]   group created: $grp"
+        echo "created group $grp"
     else
-        echo "[FAIL] group not created: $grp" >&2
-        failed=$((failed+1))
+        echo "could not create group $grp"
+        failed=$((failed + 1))
         continue
     fi
 
-    for n in $(seq -w 1 10); do
-        user="${pre}${n}"
+    for n in 01 02 03 04 05 06 07 08 09 10; do
+        user="$pre$n"
+
         if id "$user" > /dev/null 2>&1; then
-            echo "[SKIP] user exists: $user"
-            skipped=$((skipped+1))
+            echo "user $user already exists, skipping"
+            skipped=$((skipped + 1))
             continue
         fi
+
         pass=$(openssl rand -base64 12)
+
         if useradd -m -s /bin/bash -g "$grp" "$user" \
-           && echo "$user:$pass" | chpasswd \
-           && chage -d 0 "$user" \
-           && chage -M 90 "$user"; then
+            && echo "$user:$pass" | chpasswd \
+            && chage -d 0 "$user" \
+            && chage -M 90 "$user"; then
             echo "$user:$pass" >> "$CRED_FILE"
-            echo "[OK]   user created: $user"
-            created=$((created+1))
+            echo "created user $user"
+            created=$((created + 1))
         else
-            echo "[FAIL] user not configured: $user" >&2
+            echo "could not create user $user"
             userdel -r "$user" > /dev/null 2>&1
-            failed=$((failed+1))
+            failed=$((failed + 1))
         fi
-        unset pass
     done
 done
 
-echo "Summary: created=$created skipped=$skipped failed=$failed"
-[[ $failed -eq 0 ]] || exit 1
+echo "finished: created=$created skipped=$skipped failed=$failed"
+
+if [ "$failed" -ne 0 ]; then
+    exit 1
+fi

@@ -1,1 +1,5 @@
-Reference material. `Terminal-Reference.png` is the student's terminal, provided for reference only. It is not evidence of any experiment result.
+# Docs
+
+- `Linux-Command-Reference.md` - commands used in the workshop.
+- `Troubleshooting.md` - common errors and what to do.
+- `Viva-Questions.md` - short study notes.
