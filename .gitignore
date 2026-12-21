@@ -1,0 +1,15 @@
+# Local files
+*.swp
+*~
+.DS_Store
+
+# Credential material - never commit
+onboarding_credentials.txt
+*credentials*
+*.pem
+*.key
+id_*
+
+# Generated files
+*.pdf
+__pycache__/
